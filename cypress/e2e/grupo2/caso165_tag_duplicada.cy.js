@@ -11,7 +11,7 @@
 // Resultado esperado (Cenário Alternativo #02):
 //   O sistema emite o alerta "Esta tag já existe" e não cadastra a tag novamente.
 
-import { paginas, adminTags, mensagens } from '../support/selectors';
+import { adminTags, mensagens, paginas } from '../../support/selectors';
 
 describe('Caso 165 – Tag duplicada', () => {
   let dados;

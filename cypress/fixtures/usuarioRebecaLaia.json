@@ -1,0 +1,21 @@
+{
+  "edicao": {
+    "nomeOriginal": "Rebeca Laia",
+    "emailBase": "rebeca.laia",
+    "dominio": "@usp.br",
+    "area": "Engenharias",
+    "instituicao": "USP",
+    "lattes": "http://lattes.cnpq.br/1234567890123456",
+    "senha": "Teste@123",
+    "nomeNovo": "Rebeca Regina de Laia Papa",
+    "bio": "Pesquisadora em Engenharia de Software no IFSP.",
+    "emailContatoBase": "rebeca.laia.editada"
+  },
+  "favoritar": {
+    "nome": "Rebeca Laia",
+    "emailBase": "rebeca.laia.leitora",
+    "dominio": "@gmail.com",
+    "senha": "Teste@123",
+    "artigoId": 3
+  }
+}

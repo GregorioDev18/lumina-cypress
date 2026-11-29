@@ -14,7 +14,7 @@
 //   O sistema cadastra o usuário, redireciona para a tela de login e exibe
 //   "Cadastro realizado com sucesso! Faça login para continuar."
 
-import { paginas, feedback, mensagens } from '../support/selectors';
+import { feedback, mensagens, paginas } from '../../support/selectors';
 
 describe('Caso 64 – Cadastro com Sucesso', () => {
   let usuario;

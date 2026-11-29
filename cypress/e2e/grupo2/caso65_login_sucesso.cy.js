@@ -12,7 +12,7 @@
 //   O sistema autentica a usuária, abre a sessão e redireciona para a
 //   página de perfil (perfil.html).
 
-import { paginas, feedback } from '../support/selectors';
+import { feedback, paginas } from '../../support/selectors';
 
 describe('Caso 65 – Login com Sucesso', () => {
   let usuario;

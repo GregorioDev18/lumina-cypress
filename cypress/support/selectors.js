@@ -1,12 +1,12 @@
 // =====================================================================
-// Seletores e URLs das telas do Lumina (frontend/cadastro.html e login.html)
+// Seletores e URLs das telas do Lumina
+// (cadastro.html, login.html, painel-admin.html, perfil.html e artigo.html)
 // =====================================================================
 
 export const paginas = {
   cadastro: '/LuminaBackend/cadastro.html',
   login: '/LuminaBackend/login.html',
   painelAdmin: '/LuminaBackend/painel-admin.html',
-  
 };
 
 export const cadastro = {
@@ -38,7 +38,6 @@ export const mensagens = {
   tagDuplicada: 'Esta tag já existe.',
 };
 
-
 // Painel do Administrador – aba "Tags de atuação" (frontend/painel-admin.html)
 export const adminTags = {
   menu: '.nav-item',
@@ -50,3 +49,29 @@ export const adminTags = {
   toastMsg: '#toastMsg',
 };
 
+// ---------- Caso 07 – Editar Dados Cadastrais (frontend/perfil.html) ----------
+export const perfil = {
+  pagina: '/LuminaBackend/perfil.html',
+  nomePerfil: '#profileName',
+  bio: '#bioText',
+  botaoEditar: '.btn-edit',
+  modalEditar: '#editModal',
+  editNome: '#editName',
+  editBio: '#editBio',
+  editContato: '#editContact',
+  botaoSalvar: '#editModal .btn-modal-primary',
+  toast: '#toastMsg',
+};
+
+// ---------- Caso 09 – Favoritar Artigo (frontend/artigo.html) ----------
+export const artigo = {
+  pagina: (id) => `/LuminaBackend/artigo.html?id=${id}`,
+  botaoFavoritar: '#favBtn',
+  textoFavoritar: '#favBtn span',
+  toast: '#toastText',
+};
+
+// Endpoints da API usados nas pré-condições (cy.request)
+export const api = {
+  cadastro: '/LuminaBackend/api/auth/cadastro',
+};
