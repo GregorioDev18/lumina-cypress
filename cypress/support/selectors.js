@@ -36,6 +36,9 @@ export const feedback = '.form-feedback-msg';
 export const mensagens = {
   cadastroSucesso: 'Cadastro realizado com sucesso! Faça login para continuar.',
   tagDuplicada: 'Esta tag já existe.',
+  camposObrigatoriosArtigo: 'Preencha todos os campos obrigatórios.',
+  artigoExcluido: 'Artigo excluído com sucesso.',
+  nenhumArtigo: 'Nenhum artigo publicado ainda.',
 };
 
 // Painel do Administrador – aba "Tags de atuação" (frontend/painel-admin.html)
@@ -71,7 +74,34 @@ export const artigo = {
   toast: '#toastText',
 };
 
+// ---------- Caso 20 – Campos Obrigatórios Não Preenchidos (frontend/perfil.html) ----------
+export const publicacao = {
+  botaoNovoArtigo: '.btn-upload',
+  modal: '#uploadModal',
+  arquivo: '#fileInput',
+  titulo: '#uploadTitle',
+  autoras: '#uploadModal input[placeholder*="Ana Costa"]',
+  resumo: '#uploadResumo',
+  area: '#uploadModal select', // 1º select = Área de atuação, 2º = Status
+  palavrasChave: '#uploadModal input[placeholder*="gênero"]',
+  botaoPublicar: '#uploadBtn',
+  toast: '#toast',
+};
+
+// ---------- Caso 21 – Excluir Artigo com Sucesso (frontend/perfil.html) ----------
+export const meusArtigos = {
+  lista: '#projGrid',
+  card: '#projGrid .project-card',
+  quantidade: '#tabProjCount',
+  botaoMenu: '.btn-menu',
+  opcaoExcluir: '.dd-item.danger',
+  modalExcluir: '#deleteModal',
+  tituloConfirmacao: '#deletePreview',
+  botaoConfirmarExclusao: '#deleteModal .btn-modal-danger',
+  toast: '#toast',
+};
 // Endpoints da API usados nas pré-condições (cy.request)
 export const api = {
   cadastro: '/LuminaBackend/api/auth/cadastro',
+  artigos: '/LuminaBackend/api/artigos',
 };

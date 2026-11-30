@@ -2,7 +2,7 @@
 // Seguindo o padrão da Aula 09: a função só executa as ações;
 // as Assertions ficam no próprio Caso de Teste.
 
-import { adminTags, api, cadastro, login, perfil } from './selectors';
+import { adminTags, api, cadastro, login, meusArtigos, perfil, publicacao } from './selectors';
 
 // Preenche e envia o formulário de cadastro (perfil Pesquisadora)
 Cypress.Commands.add('cadastrarPesquisadora', (usuario) => {
@@ -58,4 +58,36 @@ Cypress.Commands.add('editarPerfil', (dados) => {
   cy.get(perfil.editBio).clear().type(dados.bio);
   cy.get(perfil.editContato).clear().type(dados.email);
   cy.get(perfil.botaoSalvar).click();
+});
+
+// Abre o modal "Publicar novo artigo" na página de perfil (caso 20)
+Cypress.Commands.add('abrirNovoArtigo', () => {
+  cy.get(publicacao.botaoNovoArtigo).click();
+});
+
+// Preenche o formulário de publicação, menos o Título (caso 20)
+Cypress.Commands.add('preencherArtigoSemTitulo', (dados) => {
+  // o input de arquivo fica escondido na tela, por isso o force
+  cy.get(publicacao.arquivo).selectFile(dados.arquivo, { force: true });
+  cy.get(publicacao.autoras).type(dados.autoras);
+  cy.get(publicacao.resumo).type(dados.resumo);
+  cy.get(publicacao.area).first().select(dados.area);
+  cy.get(publicacao.palavrasChave).type(dados.palavrasChave);
+});
+
+// Publica um artigo direto pela API (pré-condição do caso 21)
+Cypress.Commands.add('criarArtigoViaApi', (dados, autorId) => {
+  cy.request('POST', api.artigos, {
+    titulo: dados.titulo,
+    resumo: dados.resumo,
+    autorasNomes: dados.autoras,
+    areaAtuacao: dados.area,
+    autorId,
+  }).its('status').should('eq', 201);
+});
+
+// Abre o menu do artigo na lista do perfil e clica em "Excluir" (caso 21)
+Cypress.Commands.add('abrirExclusaoArtigo', (titulo) => {
+  cy.contains(meusArtigos.card, titulo).find(meusArtigos.botaoMenu).click();
+  cy.contains(meusArtigos.card, titulo).find(meusArtigos.opcaoExcluir).click();
 });

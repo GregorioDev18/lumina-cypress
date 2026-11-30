@@ -1,0 +1,22 @@
+{
+  "pesquisadora": {
+    "nome": "Gabriel Sette",
+    "emailBase": "gabriel.sette",
+    "dominio": "@usp.br",
+    "area": "Engenharias",
+    "instituicao": "USP",
+    "lattes": "http://lattes.cnpq.br/1234567890123456",
+    "senha": "Teste@123"
+  },
+  "publicacaoSemTitulo": {
+    "arquivo": "cypress/fixtures/artigo.pdf",
+    "resumo": "Resumo do artigo sem título.",
+    "area": "Engenharia",
+    "palavrasChave": "testes, cypress"
+  },
+  "artigo": {
+    "tituloBase": "Artigo para exclusão",
+    "resumo": "Artigo criado pelo teste automatizado de exclusão.",
+    "area": "Engenharia"
+  }
+}
